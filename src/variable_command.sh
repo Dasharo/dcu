@@ -15,7 +15,7 @@ LIST_SUPPORTED="${args[--list-supported]}"
 supported_variables=$(echo "LockBios NetworkBoot UsbDriverStack SmmBwp"\
                     "Ps2Controller BootManagerEnabled PCIeResizeableBarsEnabled"\
                     "EnableCamera EnableWifiBt SerialRedirection SerialRedirection2"\
-                    "MeMode FanCurveOption CpuThrottlingThreshold DGPUEnabled")
+                    "MeMode FanCurveOption FanCurveOption2 CpuThrottlingThreshold DGPUEnabled")
 
 typeof()
 {
@@ -38,7 +38,8 @@ typeof()
     MeMode)
       echo "enum_memode"
       ;;
-    FanCurveOption)
+    FanCurveOption \
+    |FanCurveOption2)
       echo "enum_fancurve"
       ;;
     CpuThrottlingThreshold)
@@ -89,6 +90,8 @@ valueof()
         echo "Silent"
       elif [ "${_result}" = "1" ]; then
         echo "Performance"
+      elif [ "${_result}" = "3" ]; then
+        echo "Custom"
       else
         echo "Error!"
         exit 18

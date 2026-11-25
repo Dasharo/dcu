@@ -161,12 +161,17 @@ SerialRedirection		Disabled / Enabled
 SerialRedirection2		Disabled / Enabled
 MeMode				Enabled / Disabled (Soft) / Disabled (HAP)
 FanCurveOption			Silent / Performance
+FanCurveOption2			Silent / Performance
 CpuThrottlingThreshold		0-255 (Actual supported values may vary)
 ```
 
 > Note: Actual implemented values may vary between devices. For example, CPU
 > throttling temperature is adjustable from TjMax to TjMax-63. To see what
 > values are implemented in a given build, check the UEFI setup menu.
+
+> Note: `FanCurveOption` selects the curve of the first fan and
+> `FanCurveOption2` of the second one. The UEFI setup menu shows only
+> `FanCurveOption` and saving it sets `FanCurveOption2` to the same value.
 
 * Get the MAC address and its checksum:
 
